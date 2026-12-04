@@ -30,4 +30,15 @@ describe('CrListComponent', () => {
 		expect(fixture.nativeElement.querySelector('.cr-list__empty')).not.toBeNull();
 		expect(fixture.nativeElement.querySelector('.cr-list__table')).toBeNull();
 	});
+
+	it ('filters the list by status', async () => {
+		const fixture = await render(users.approver);
+		const component = fixture.componentInstance;
+		component.onFilterChange('DRAFT');
+		fixture.detectChanges();
+
+		const rows = fixture.nativeElement.querySelectorAll('.cr-list__row');
+		expect(rows.length).toBe(1);
+		expect(rows[0].textContent).toContain('DRAFT');
+	})
 });
