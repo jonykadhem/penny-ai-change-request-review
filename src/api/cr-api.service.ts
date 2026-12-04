@@ -60,11 +60,12 @@ export class CrApiService {
 		return this.transition(user, id, 'REJECTED', 'REJECT', at, reason);
 	}
 
-	private transition(user: ReqUser, id: string, status: CrDetail['status'], action: string, at: string, note?: string): Promise<CrDetail> {
+	private async transition(user: ReqUser, id: string, status: CrDetail['status'], action: string, at: string, note?: string): Promise<CrDetail> {
 		const cr = this.detailStore[id];
 		if (!cr || cr.orgCode !== user.orgCode) return this.fail<CrDetail>('Not found');
 		const updated: CrDetail = { ...cr, status, updatedAt: at, audit: [...cr.audit, { action, byUserId: user.id, at, note }] };
+		await this.settle(updated);
 		this.detailStore[id] = updated;
-		return this.settle({ ...updated });
+		return {... updated};
 	}
 }
