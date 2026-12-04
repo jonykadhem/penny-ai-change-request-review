@@ -76,12 +76,38 @@ export class CrDetailComponent implements OnInit {
 
 	async approve(): Promise<void> {
 		// TODO: perform the approve action through the API and reflect the outcome in the view.
-		throw new Error('approve() not implemented');
+		if(!this.canApprove || this.submitting) {
+			return;
+		}
+		this.submitting = true;
+		this.actionError = undefined;
+		try {
+			await this.api.approve(this.session.user,new Date().toISOString() ,this.id);
+			await this.load();
+		} catch (error) {
+			this.actionError = (error as Error).message;
+		} finally {
+			this.submitting = false;
+		}
 	}
 
 	async reject(): Promise<void> {
 		// TODO: require a valid rejectControl, then perform the reject action through the API and
 		//       reflect the outcome in the view.
-		throw new Error('reject() not implemented');
+		const reason = this.rejectControl.value.trim();
+		if(!this.canReject || this.submitting || !reason) {
+			this.rejectControl.markAsTouched();
+			return;
+		}
+		this.submitting = true;
+		this.actionError = undefined;
+		try {
+			await this.api.reject(this.session.user, this.id, new Date().toISOString(), reason);
+			await this.load();
+		} catch (error) {
+			this.actionError = (error as Error).message;
+		} finally {
+			this.submitting = false;
+		}
 	}
 }
