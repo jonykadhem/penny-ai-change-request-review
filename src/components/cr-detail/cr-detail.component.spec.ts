@@ -31,4 +31,14 @@ describe('CrDetailComponent', () => {
 		const approveBtn: HTMLButtonElement = fixture.nativeElement.querySelector('.cr-actions__approve');
 		expect(approveBtn.disabled).toBe(true);
 	});
+
+	it('renders the timeline entries in chronological order', async () => {
+		const fixture = await render(users.approver, 'CR-1');
+		const entries = fixture.nativeElement.querySelectorAll('.cr-timeline__entry');
+		expect(entries.length).toBe(3);
+
+		expect(entries[0].textContent).toContain('CREATE');
+		expect(entries[1].textContent).toContain('SUBMIT');
+		expect(entries[2].textContent).toContain('SEND_FOR_APPROVAL');
+	});
 });
