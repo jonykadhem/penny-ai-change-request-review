@@ -82,7 +82,7 @@ export class CrDetailComponent implements OnInit {
 		this.submitting = true;
 		this.actionError = undefined;
 		try {
-			await this.api.approve(this.session.user,new Date().toISOString() ,this.id);
+			await this.api.approve(this.session.user,this.id,new Date().toISOString() );
 			await this.load();
 		} catch (error) {
 			this.actionError = (error as Error).message;
@@ -103,6 +103,7 @@ export class CrDetailComponent implements OnInit {
 		this.actionError = undefined;
 		try {
 			await this.api.reject(this.session.user, this.id, new Date().toISOString(), reason);
+			this.rejectControl.reset('');
 			await this.load();
 		} catch (error) {
 			this.actionError = (error as Error).message;
