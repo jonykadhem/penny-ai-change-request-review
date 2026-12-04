@@ -44,9 +44,12 @@ export class CrListComponent implements OnInit {
 	}
 
 	/** Rows to render, after applying the active status filter. */
+	// TODO: narrow `rows` by `this.statusFilter` ('ALL' shows everything).
 	get visibleRows(): CrSummary[] {
 		const rows = this.state.data ?? [];
-		// TODO: narrow `rows` by `this.statusFilter` ('ALL' shows everything).
-		return rows;
+		if (this.statusFilter === 'ALL') {
+			return rows;
+		}
+		return rows.filter((row) => row.status === this.statusFilter);
 	}
 }
