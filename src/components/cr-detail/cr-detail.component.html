@@ -48,7 +48,7 @@
 		</section>
 
 		<!-- Actions -->
-		<section class="cr-actions">
+		<section class="cr-actions" *ngIf="canApprove || canReject">
 			<p *ngIf="actionError" class="cr-actions__error" role="alert">{{ actionError }}</p>
 
 			<button type="button" class="cr-actions__approve" [disabled]="!canApprove || submitting" (click)="approve()">
